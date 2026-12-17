@@ -34,21 +34,21 @@ public class CarsController {
         return ResponseEntity.ok(carService.createCar(car));
     }
 
-    @PostMapping(path = "/update")
+    @PutMapping(path = "/update")
     public ResponseEntity<CarDto> updateCar(@RequestBody CarDto car) {
         return ResponseEntity.ok(carService.update(car));
     }
 
-    @PostMapping(path = "/delete")
-    public ResponseEntity<CarDto> deleteCar(@RequestBody CarDto car) {
-        carService.delete(car);
+    @DeleteMapping(path = "/delete/{id}")
+    public ResponseEntity<CarDto> deleteCar(@PathVariable("id") Long carId) {
+        carService.delete(carId);
         return ResponseEntity.ok(null);
     }
 
     // Custom exception handler for validation errors
     @ExceptionHandler({ConstraintViolationException.class, MethodArgumentNotValidException.class})
     public ResponseEntity<String> handleValidationExceptions(Exception e) {
-        log.error("Uh oh, an exception happened.");
+        log.error("Exception ", e.getMessage());
         return ResponseEntity.badRequest().body(e.getMessage());
     }
 
